@@ -13,5 +13,6 @@
 | [2026-11-28 停用 NavigationException 轉址](2026-11-28-停用NavigationException轉址.md) | 偵錯時登出會中斷在 NavigationException；這是 SSR 轉址機制，改用 .NET 10+ 開關避免拋出 |
 | [2026-11-28 修正 Run-E2E 還原邏輯](2026-11-28-修正Run-E2E還原邏輯.md) | 測試新產生的執行期檔不會被清除；備份失敗時還原會刪掉沒有備份的資料庫 |
 | [2026-11-28 移除 NU1510 套件參考](2026-11-28-移除NU1510套件參考.md) | .NET 11 把 Options、Logging.Abstractions 併入基礎共用框架，明確參考只會產生警告 |
+| [2026-11-28 Syncfusion 統一為 28.2.12](2026-11-28-Syncfusion統一28版.md) | 26／28 混用統一為 28；實際註冊的金鑰寫死在程式中，設定檔裡的金鑰從未被讀取 |
 
 > ⚠️ 新增一份 changelog 要**同時**更新兩處索引：本檔與 [docs/README.md](../README.md)。只漏一處不會有任何錯誤訊息——這是最容易發生的漂移，`scripts/Test-Docs.ps1` 的索引完整性檢查就是為了擋它。
