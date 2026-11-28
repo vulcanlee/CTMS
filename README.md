@@ -2,7 +2,7 @@
 
 CTMS（Clinical Trial Management System）是一套以婦癌臨床試驗情境為核心的管理平台，整合受測者收案、臨床資料維護、抽血與副作用追蹤、問卷蒐集、AI 風險評估、隨機分派、帳號權限管理與操作歷程追蹤。
 
-這個 repository 不只是單一 Web 專案，而是一個以 `ASP.NET Core .NET 9` 為基礎的多專案 solution，包含：
+這個 repository 不只是單一 Web 專案，而是一個以 `ASP.NET Core .NET 11` 為基礎的多專案 solution，包含：
 
 - 主系統 Web 應用程式 `CTMS`
 - 商業邏輯層 `CTMS.Business`

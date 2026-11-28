@@ -170,7 +170,7 @@ public class MyUserViewModel
     public async Task OnRecordEditConfirm()
     {
         #region 進行 Form Validation 檢查驗證作業
-        if (LocalEditContext.Validate() == false)
+        if (await LocalEditContext.ValidateAsync() == false)
         {
             return;
         }

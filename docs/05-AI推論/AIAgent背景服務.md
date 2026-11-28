@@ -314,7 +314,7 @@ CTMS 透過 `AIIntegrateService.CheckAIProcess()` 檢查：
 
 ### 1. 服務型態與啟動
 
-`AIAgent` 是一個 .NET 9 的 **Worker Service**（泛型主機）。`Program.cs` 的 `Main` 依序完成：
+`AIAgent` 是一個 .NET 11 的 **Worker Service**（泛型主機）。`Program.cs` 的 `Main` 依序完成：
 
 1. **單一實例檢查**：以 `Process.GetProcesses()` 取得所有行程，過濾出 `ProcessName` 含 `aiagent`（不分大小寫）者。若清單中存在「Id 與目前行程不同」的同名行程，便印出 `Process {Id} will be killed!` 並直接 `return`，使本次啟動立即結束。
    - 注意：實作上是「**新啟動者主動退出**」，而非真的終止舊行程（訊息文字雖為 will be killed，但程式並未呼叫 `Kill()`）。此判斷僅依行程名稱，未使用 Mutex 或具名鎖。
