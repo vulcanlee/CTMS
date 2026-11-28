@@ -1,5 +1,5 @@
 ﻿using AntDesign;
-using AutoMapper;
+using CTMS.Mappers;
 using CTMS.AdapterModels;
 using CTMS.Business.Factories;
 using CTMS.Business.Helpers;
@@ -25,19 +25,17 @@ public class PatientService
     private readonly SurveyService survey;
     private readonly SubjectNoGeneratorService subjectNoGeneratorService;
 
-    public IMapper Mapper { get; }
     public IConfiguration Configuration { get; }
     public ILogger<PatientService> Logger { get; }
     #endregion
 
     #region 建構式
-    public PatientService(BackendDBContext context, IMapper mapper,
+    public PatientService(BackendDBContext context,
         IConfiguration configuration, ILogger<PatientService> logger,
         BloodExameService bloodExameService, SurveyService survey,
         SubjectNoGeneratorService subjectNoGeneratorService)
     {
         this.context = context;
-        Mapper = mapper;
         Configuration = configuration;
         Logger = logger;
         this.bloodExameService = bloodExameService;
@@ -78,7 +76,7 @@ public class PatientService
 
         #region 在這裡進行取得資料與與額外屬性初始化
         List<PatientAdapterModel> adapterModelObjects =
-            Mapper.Map<List<PatientAdapterModel>>(DataSource);
+            PatientMapper.ToModels(DataSource);
 
         foreach (var adapterModelItem in adapterModelObjects)
         {
@@ -99,7 +97,7 @@ public class PatientService
             .FirstOrDefaultAsync(x => x.Id == id);
         if (item != null)
         {
-            PatientAdapterModel result = Mapper.Map<PatientAdapterModel>(item);
+            PatientAdapterModel result = PatientMapper.ToModel(item);
             await OhterDependencyData(result);
             return result;
         }
@@ -117,7 +115,7 @@ public class PatientService
             .FirstOrDefaultAsync(x => x.Code == code);
         if (item != null)
         {
-            PatientAdapterModel result = Mapper.Map<PatientAdapterModel>(item);
+            PatientAdapterModel result = PatientMapper.ToModel(item);
             await OhterDependencyData(result);
             return result;
         }
@@ -136,7 +134,7 @@ public class PatientService
             .ToListAsync();
         if (items.Count > 0)
         {
-            List<PatientAdapterModel> results = Mapper.Map<List<PatientAdapterModel>>(items);
+            List<PatientAdapterModel> results = PatientMapper.ToModels(items);
             foreach (var item in results)
             {
                 await OhterDependencyData(item);
@@ -212,7 +210,7 @@ public class PatientService
 
         if (items.Count > 0)
         {
-            List<PatientAdapterModel> results = Mapper.Map<List<PatientAdapterModel>>(items);
+            List<PatientAdapterModel> results = PatientMapper.ToModels(items);
             foreach (var item in results)
             {
                 await OhterDependencyData(item);
@@ -269,7 +267,7 @@ public class PatientService
             await context.SaveChangesAsync();
             Logger.LogInformation($"新增病患資料，Id={itemParameter.Id}, Name={itemParameter.Name}, Subject No={subjectNo}");
 
-            PatientAdapterModel result = Mapper.Map<PatientAdapterModel>(itemParameter);
+            PatientAdapterModel result = PatientMapper.ToModel(itemParameter);
             CleanTrackingHelper.Clean<Patient>(context);
             return (VerifyRecordResultFactory.Build(true), result, newSubjectNo);
         }
@@ -284,7 +282,7 @@ public class PatientService
     {
         try
         {
-            Patient itemParameter = Mapper.Map<Patient>(paraObject);
+            Patient itemParameter = PatientMapper.ToEntity(paraObject);
 
             CleanTrackingHelper.Clean<Patient>(context);
             await context.Patient
@@ -305,7 +303,7 @@ public class PatientService
     {
         try
         {
-            Patient itemData = Mapper.Map<Patient>(paraObject);
+            Patient itemData = PatientMapper.ToEntity(paraObject);
             PatientData patientData = new();
             patientData.FromJson(itemData.JsonData);
             FillBloodTestUnits(patientData);
@@ -442,7 +440,7 @@ public class PatientService
 
    public async Task ChangeStatusData(PatientAdapterModel data)
     {
-        Patient itemData = Mapper.Map<Patient>(data);
+        Patient itemData = PatientMapper.ToEntity(data);
         CleanTrackingHelper.Clean<Patient>(context);
         Patient item = await context.Patient
             .AsNoTracking()

@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using CTMS.DataModel.Models;
 using CTMS.AdapterModels;
-using AutoMapper;
+using CTMS.Mappers;
 using CTMS.Business.Helpers;
 using CTMS.Business.Factories;
 using CTMS.Share.Helpers;
@@ -23,16 +23,14 @@ public class RoleViewDetailService
 {
     #region 欄位與屬性
     private readonly BackendDBContext context;
-    public IMapper Mapper { get; }
     public ILogger<RoleViewDetailService> Logger { get; }
     #endregion
 
     #region 建構式
-    public RoleViewDetailService(BackendDBContext context, IMapper mapper,
+    public RoleViewDetailService(BackendDBContext context,
         ILogger<RoleViewDetailService> logger)
     {
         this.context = context;
-        Mapper = mapper;
         Logger = logger;
     }
     #endregion
@@ -121,7 +119,7 @@ public class RoleViewDetailService
             adapterModel.ProjectId = item.ProjectId;
             adapterModel.ProjectName = item.Project.Name;
             adapterModel.RoleViewId = item.RoleViewId;
-            adapterModel.Project = Mapper.Map<ProjectAdapterModel>(item.Project);
+            adapterModel.Project = ProjectMapper.ToModel(item.Project);
 
             data.Add(adapterModel);
         }

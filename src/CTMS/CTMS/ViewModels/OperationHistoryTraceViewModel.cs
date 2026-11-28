@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using CTMS.Mappers;
 using CTMS.AdapterModels;
 using CTMS.Business.Helpers;
 using CTMS.Business.Services;
@@ -18,14 +18,13 @@ public class OperationHistoryTraceViewModel
 {
     #region Constructor
     public OperationHistoryTraceViewModel(OperationHistoryTraceService CurrentService,
-       BackendDBContext context, IMapper Mapper,
+       BackendDBContext context,
        TranscationResultHelper transcationResultHelper,
        RolePermissionService rolePermissionService,
        OperationHistoryTraceContentService operationHistoryTraceContentService)
     {
         this.CurrentService = CurrentService;
         this.context = context;
-        mapper = Mapper;
         TranscationResultHelper = transcationResultHelper;
         this.rolePermissionService = rolePermissionService;
         this.operationHistoryTraceContentService = operationHistoryTraceContentService;
@@ -72,7 +71,6 @@ public class OperationHistoryTraceViewModel
     bool isNewRecordMode;
     private readonly OperationHistoryTraceService CurrentService;
     private readonly BackendDBContext context;
-    private readonly IMapper mapper;
     private readonly RolePermissionService rolePermissionService;
     private readonly OperationHistoryTraceContentService operationHistoryTraceContentService;
     DataModel.Interfaces.IRazorPage thisView;
@@ -157,7 +155,7 @@ public class OperationHistoryTraceViewModel
         else if (args.CommandColumn.ButtonOption.IconCss == ButtonIdHelper.ButtonIdRetry)
         {
             var record = item.Clone();
-            OperationHistoryTrace entity = mapper.Map<OperationHistoryTrace>(record);
+            OperationHistoryTrace entity = OperationHistoryTraceMapper.ToEntity(record);
             await operationHistoryTraceContentService.Process操作差異摘要UpdateAsync(entity);
             MessageBox.Show("400px", "200px", "資訊", "已經送出，透過 AI 進行操作差異分析", MessageBox.HiddenAsync);
             await thisView.NeedRefreshAsync();

@@ -374,12 +374,6 @@ namespace CTMS
 
                 #endregion
 
-                #region AutoMapper 使用的宣告
-
-                builder.Services.AddAutoMapper(c => c.AddProfile<AutoMapping>());
-
-                #endregion
-
 
                 var app = builder.Build();
 

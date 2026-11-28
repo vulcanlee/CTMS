@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using CTMS.DataModel.Models;
 using CTMS.AdapterModels;
-using AutoMapper;
+using CTMS.Mappers;
 using CTMS.Business.Helpers;
 using CTMS.Business.Factories;
 using CTMS.Share.Helpers;
@@ -25,18 +25,16 @@ public class ProjectService
     private readonly BackendDBContext context;
     private readonly RolePermissionService rolePermissionService;
 
-    public IMapper Mapper { get; }
     public IConfiguration Configuration { get; }
     public ILogger<ProjectService> Logger { get; }
     #endregion
 
     #region 建構式
-    public ProjectService(BackendDBContext context, IMapper mapper,
+    public ProjectService(BackendDBContext context,
         IConfiguration configuration, ILogger<ProjectService> logger,
         RolePermissionService rolePermissionService)
     {
         this.context = context;
-        Mapper = mapper;
         Configuration = configuration;
         Logger = logger;
         this.rolePermissionService = rolePermissionService;
@@ -74,7 +72,7 @@ public class ProjectService
 
         #region 在這裡進行取得資料與與額外屬性初始化
         List<ProjectAdapterModel> adapterModelObjects =
-            Mapper.Map<List<ProjectAdapterModel>>(DataSource);
+            ProjectMapper.ToModels(DataSource);
 
         foreach (var adapterModelItem in adapterModelObjects)
         {
@@ -95,7 +93,7 @@ public class ProjectService
             .FirstOrDefaultAsync(x => x.Id == id);
         if (item != null)
         {
-            ProjectAdapterModel result = Mapper.Map<ProjectAdapterModel>(item);
+            ProjectAdapterModel result = ProjectMapper.ToModel(item);
             await OhterDependencyData(result);
             return result;
         }
@@ -109,7 +107,7 @@ public class ProjectService
     {
         try
         {
-            Project itemParameter = Mapper.Map<Project>(paraObject);
+            Project itemParameter = ProjectMapper.ToEntity(paraObject);
 
             CleanTrackingHelper.Clean<Project>(context);
             await context.Project
@@ -129,7 +127,7 @@ public class ProjectService
     {
         try
         {
-            Project itemData = Mapper.Map<Project>(paraObject);
+            Project itemData = ProjectMapper.ToEntity(paraObject);
 
             CleanTrackingHelper.Clean<Project>(context);
             Project item = await context.Project
@@ -277,7 +275,7 @@ public class ProjectService
     #region 紀錄啟用或停用
     public async Task DisableIt(ProjectAdapterModel paraObject)
     {
-        Project itemData = Mapper.Map<Project>(paraObject);
+        Project itemData = ProjectMapper.ToEntity(paraObject);
         CleanTrackingHelper.Clean<Project>(context);
         Project item = await context.Project
             .AsNoTracking()
@@ -294,7 +292,7 @@ public class ProjectService
 
     public async Task EnableIt(ProjectAdapterModel paraObject)
     {
-        Project itemData = Mapper.Map<Project>(paraObject);
+        Project itemData = ProjectMapper.ToEntity(paraObject);
         CleanTrackingHelper.Clean<Project>(context);
         Project item = await context.Project
             .AsNoTracking()

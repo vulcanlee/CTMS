@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading.Tasks;
 using CTMS.DataModel.Models;
 using CTMS.AdapterModels;
-using AutoMapper;
 using CTMS.Business.Helpers;
 using CTMS.Business.Factories;
 using CTMS.Share.Helpers;
@@ -25,18 +24,16 @@ public class MyUserServiceLogin
     private readonly BackendDBContext context;
     private readonly RolePermissionService rolePermissionService;
 
-    public IMapper Mapper { get; }
     public IConfiguration Configuration { get; }
     public ILogger<MyUserServiceLogin> Logger { get; }
     #endregion
 
     #region 建構式
-    public MyUserServiceLogin(BackendDBContext context, IMapper mapper,
+    public MyUserServiceLogin(BackendDBContext context,
         IConfiguration configuration, ILogger<MyUserServiceLogin> logger,
         RolePermissionService rolePermissionService)
     {
         this.context = context;
-        Mapper = mapper;
         Configuration = configuration;
         Logger = logger;
         this.rolePermissionService = rolePermissionService;

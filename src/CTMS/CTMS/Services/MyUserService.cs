@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using CTMS.Mappers;
 using CTMS.AdapterModels;
 using CTMS.Business.Factories;
 using CTMS.Business.Helpers;
@@ -20,18 +20,16 @@ public class MyUserService
     private readonly BackendDBContext context;
     private readonly RolePermissionService rolePermissionService;
 
-    public IMapper Mapper { get; }
     public IConfiguration Configuration { get; }
     public ILogger<MyUserService> Logger { get; }
     #endregion
 
     #region 建構式
-    public MyUserService(BackendDBContext context, IMapper mapper,
+    public MyUserService(BackendDBContext context,
         IConfiguration configuration, ILogger<MyUserService> logger,
         RolePermissionService rolePermissionService)
     {
         this.context = context;
-        Mapper = mapper;
         Configuration = configuration;
         Logger = logger;
         this.rolePermissionService = rolePermissionService;
@@ -71,7 +69,7 @@ public class MyUserService
 
         #region 在這裡進行取得資料與與額外屬性初始化
         List<MyUserAdapterModel> adapterModelObjects =
-            Mapper.Map<List<MyUserAdapterModel>>(DataSource);
+            MyUserMapper.ToModels(DataSource);
 
         foreach (var adapterModelItem in adapterModelObjects)
         {
@@ -93,7 +91,7 @@ public class MyUserService
             .FirstOrDefaultAsync(x => x.Id == id);
         if (item != null)
         {
-            MyUserAdapterModel result = Mapper.Map<MyUserAdapterModel>(item);
+            MyUserAdapterModel result = MyUserMapper.ToModel(item);
             await OhterDependencyData(result);
             return result;
         }
@@ -120,7 +118,7 @@ public class MyUserService
                     .ToList();
                 foreach (var item in items.RoleView.RoleViewProject)
                 {
-                    ProjectAdapterModel getItem = Mapper.Map<ProjectAdapterModel>(item.Project);
+                    ProjectAdapterModel getItem = ProjectMapper.ToModel(item.Project);
                     result.Add(getItem);
                 }
                 var r2 = result.OrderBy(x => x.Name).ToList();
@@ -135,7 +133,7 @@ public class MyUserService
     {
         try
         {
-            MyUser itemParameter = Mapper.Map<MyUser>(paraObject);
+            MyUser itemParameter = MyUserMapper.ToEntity(paraObject);
             itemParameter.RoleView = null;
 
             #region 對使用者權限做處理
@@ -161,7 +159,7 @@ public class MyUserService
     {
         try
         {
-            MyUser itemParameter = Mapper.Map<MyUser>(paraObject);
+            MyUser itemParameter = MyUserMapper.ToEntity(paraObject);
             itemParameter.RoleView = null;
             itemParameter.RoleViewId = roleId;
 
@@ -183,7 +181,7 @@ public class MyUserService
     {
         try
         {
-            MyUser itemData = Mapper.Map<MyUser>(paraObject);
+            MyUser itemData = MyUserMapper.ToEntity(paraObject);
             itemData.RoleView = null;
 
             #region 對使用者權限做處理
@@ -362,7 +360,7 @@ public class MyUserService
         user = await context.MyUser
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Account == account);
-        userAdapterModel = Mapper.Map<MyUserAdapterModel>(user);
+        userAdapterModel = MyUserMapper.ToModel(user);
         CleanTrackingHelper.Clean<MyUser>(context);
         return userAdapterModel;
     }
@@ -454,7 +452,7 @@ public class MyUserService
                 #region 建立預設管理者帳號的物件
                 user.Status = true;
 
-                userAdapterModel = Mapper.Map<MyUserAdapterModel>(user);
+                userAdapterModel = MyUserMapper.ToModel(user);
                 #endregion
             }
             #endregion
@@ -487,7 +485,7 @@ public class MyUserService
             #endregion
 
             CleanTrackingHelper.Clean<MyUser>(context);
-            userAdapterModel = Mapper.Map<MyUserAdapterModel>(user);
+            userAdapterModel = MyUserMapper.ToModel(user);
         }
         return (userAdapterModel, "");
     }
@@ -507,7 +505,7 @@ public class MyUserService
     #region 紀錄啟用或停用
     public async Task DisableIt(MyUserAdapterModel paraObject)
     {
-        MyUser itemData = Mapper.Map<MyUser>(paraObject);
+        MyUser itemData = MyUserMapper.ToEntity(paraObject);
         CleanTrackingHelper.Clean<MyUser>(context);
         MyUser item = await context.MyUser
             .AsNoTracking()
@@ -525,7 +523,7 @@ public class MyUserService
 
     public async Task EnableIt(MyUserAdapterModel paraObject)
     {
-        MyUser itemData = Mapper.Map<MyUser>(paraObject);
+        MyUser itemData = MyUserMapper.ToEntity(paraObject);
         CleanTrackingHelper.Clean<MyUser>(context);
         MyUser item = await context.MyUser
             .AsNoTracking()

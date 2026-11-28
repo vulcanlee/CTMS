@@ -108,13 +108,13 @@ CTMS（Clinical Trial Management System）是一套以婦癌臨床試驗情境�
 
 ### 1. 核心技術
 
-- `ASP.NET Core 9.0`
+- `ASP.NET Core 11.0`
 - `Razor Components / Blazor Server` 互動式伺服器渲染
-- `Entity Framework Core 9 + SQLite`
+- `Entity Framework Core 11 + SQLite`
 - `MudBlazor`
 - `Syncfusion Blazor`
 - `Ant Design Blazor`
-- `AutoMapper`
+- `Riok.Mapperly`（編譯期物件對應，取代 AutoMapper）
 - `NLog`
 - `QRCoder`
 - `Azure OpenAI / OpenAI Chat client`
