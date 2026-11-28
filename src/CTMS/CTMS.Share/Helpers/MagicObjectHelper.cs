@@ -4,6 +4,7 @@
     {
         public const string DefaultSQLiteConnectionString = "SQLiteDefaultConnection";
         public const string CTMSSettings = "CTMSSettings";
+        public const string ExportApiSettings = "ExportApi";
         public const string PdfFilesPath = "PdfFiles";
         public const string UploadTempPath = "UploadTemp";
         public const string UploadFinalPath = "UploadFiles";
