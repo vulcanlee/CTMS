@@ -9,11 +9,13 @@
       1. Back up BackendDB.db, Data\SubjectNoGenerator.json, Data\RandomListRuntime.json
       2. Start dotnet run (http profile, http://localhost:5272) and poll until ready
       3. Run "npx playwright test" under tests\e2e
-      4. Stop dotnet FIRST (to release the SQLite file lock), then restore the 3 files
+      4. Stop dotnet FIRST (to release the SQLite file lock), then restore the 3 files;
+         files that did not exist before the run (created by the tests) are removed
       5. Open the HTML report
 
     Whether the tests pass or fail, the app is stopped and the data is restored
-    (finally block).
+    (finally block). If the backup step itself failed, the restore is skipped so
+    that no live file is deleted without a backup.
 
 .PARAMETER Headed
     Run in headed mode so you can watch the browser. Default: on.
@@ -70,6 +72,11 @@ $JsonFiles = @(
 )
 $ProtectedFiles = $DbFamily + $JsonFiles
 
+# Set only after EVERY protected file has been backed up. Restore-Data refuses to
+# touch anything otherwise: it deletes live files before copying backups back, so
+# running it after a partial backup would destroy data that has no backup.
+$script:BackupComplete = $false
+
 function Backup-Data {
     if (Test-Path $BackupDir) { Remove-Item $BackupDir -Recurse -Force }
     New-Item -ItemType Directory -Path $BackupDir | Out-Null
@@ -80,9 +87,14 @@ function Backup-Data {
             Write-Host "  backed up $name"
         }
     }
+    $script:BackupComplete = $true
 }
 
 function Restore-Data {
+    if (-not $script:BackupComplete) {
+        Write-Warning "Backup did not complete; skipping restore so no live file is deleted. Check $BackupDir"
+        return
+    }
     # Remove all live SQLite db-family files so no stale WAL/SHM mismatches the .db
     foreach ($f in $DbFamily) { if (Test-Path $f) { Remove-Item $f -Force } }
     foreach ($f in $ProtectedFiles) {
@@ -91,6 +103,12 @@ function Restore-Data {
         if (Test-Path $b) {
             Copy-Item $b -Destination $f -Force
             Write-Host "  restored $name"
+        } elseif (Test-Path $f) {
+            # No backup = the file did not exist before the run, so the tests created it.
+            # Leaving it would make the next app start continue from test-advanced
+            # subject-number counters and random-list state.
+            Remove-Item $f -Force
+            Write-Host "  removed $name (created during the test run)"
         }
     }
 }
