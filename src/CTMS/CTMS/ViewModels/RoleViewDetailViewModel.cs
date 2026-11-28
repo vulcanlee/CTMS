@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using CTMS.AdapterModels;
+﻿using CTMS.AdapterModels;
 using CTMS.Business.Helpers;
 using CTMS.Business.Services;
 using CTMS.DataModel.Interfaces;
@@ -19,12 +18,11 @@ public class RoleViewDetailViewModel
 {
     #region Constructor
     public RoleViewDetailViewModel(RoleViewDetailService CurrentService,
-       BackendDBContext context, IMapper Mapper,
+       BackendDBContext context,
        TranscationResultHelper transcationResultHelper)
     {
         this.CurrentService = CurrentService;
         this.context = context;
-        mapper = Mapper;
         TranscationResultHelper = transcationResultHelper;
 
         #region 工具列按鈕初始化
@@ -127,7 +125,6 @@ public class RoleViewDetailViewModel
     /// </summary>
     private readonly RoleViewDetailService CurrentService;
     private readonly BackendDBContext context;
-    private readonly IMapper mapper;
     /// <summary>
     /// 這個元件整體的通用介面方法
     /// </summary>
@@ -238,7 +235,7 @@ public class RoleViewDetailViewModel
     public async Task OnRecordEditConfirm()
     {
         #region 進行 Form Validation 檢查驗證作業
-        if (LocalEditContext.Validate() == false)
+        if (await LocalEditContext.ValidateAsync() == false)
         {
             return;
         }

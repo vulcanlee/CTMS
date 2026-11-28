@@ -1,5 +1,6 @@
 ﻿using CTMS.AdapterModels;
 using CTMS.DataModel.Models;
+using CTMS.Mappers;
 using CTMS.DataModel.Models.AIAgent;
 using CTMS.DataModel.Models.ClinicalInformation;
 using CTMS.EntityModel.Models;
@@ -698,7 +699,7 @@ public partial class BasicClinical2View
         {
             return;
         }
-        Patient patient = mapper.Map<Patient>(patientAdapterModel);
+        Patient patient = PatientMapper.ToEntity(patientAdapterModel);
 
         await GetDataAsync();
         var currentRootPath = Directory.GetCurrentDirectory();
@@ -744,7 +745,7 @@ public partial class BasicClinical2View
         {
             return;
         }
-        Patient patient = mapper.Map<Patient>(patientAdapterModel);
+        Patient patient = PatientMapper.ToEntity(patientAdapterModel);
 
         await GetDataAsync();
         bool isCompletion = await AIIntegrateService.CheckAIProcess(patientData.臨床資訊.KeyName);

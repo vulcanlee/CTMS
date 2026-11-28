@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using CTMS.AdapterModels;
+﻿using CTMS.AdapterModels;
 using CTMS.Business.Helpers;
 using CTMS.Business.Services;
 using CTMS.DataModel.Interfaces;
@@ -19,13 +18,12 @@ public class RoleViewViewModel
 {
     #region Constructor
     public RoleViewViewModel(RoleViewService CurrentService,
-       BackendDBContext context, IMapper Mapper,
+       BackendDBContext context,
        TranscationResultHelper transcationResultHelper,
        RolePermissionService rolePermissionService)
     {
         this.CurrentService = CurrentService;
         this.context = context;
-        mapper = Mapper;
         TranscationResultHelper = transcationResultHelper;
         this.rolePermissionService = rolePermissionService;
 
@@ -129,7 +127,6 @@ public class RoleViewViewModel
     /// </summary>
     private readonly RoleViewService CurrentService;
     private readonly BackendDBContext context;
-    private readonly IMapper mapper;
     private readonly RolePermissionService rolePermissionService;
 
     /// <summary>
@@ -259,7 +256,7 @@ public class RoleViewViewModel
     public async Task OnRecordEditConfirm()
     {
         #region 進行 Form Validation 檢查驗證作業
-        if (LocalEditContext.Validate() == false)
+        if (await LocalEditContext.ValidateAsync() == false)
         {
             return;
         }

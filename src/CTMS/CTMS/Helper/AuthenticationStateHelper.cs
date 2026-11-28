@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using CTMS.Mappers;
 using CTMS.AdapterModels;
 using CTMS.Business.Services;
 using CTMS.DataModel.Models;
@@ -15,18 +15,16 @@ namespace CTMS.Business.Helpers;
 public class AuthenticationStateHelper
 {
     private readonly ILogger<AuthenticationStateHelper> logger;
-    private readonly IMapper mapper;
     private readonly MyUserService myUserService;
     private readonly CurrentUserService currentUserService;
     private readonly RolePermissionService rolePermissionService;
 
     public AuthenticationStateHelper(ILogger<AuthenticationStateHelper> logger,
-        IMapper mapper, MyUserService myUserService,
+        MyUserService myUserService,
         CurrentUserService currentUserService,
         RolePermissionService rolePermissionService)
     {
         this.logger = logger;
-        this.mapper = mapper;
         this.myUserService = myUserService;
         this.currentUserService = currentUserService;
         this.rolePermissionService = rolePermissionService;
@@ -67,7 +65,7 @@ public class AuthenticationStateHelper
                 }
                 #endregion
 
-                CurrentUser currentUser = mapper.Map<CurrentUser>(myuser);
+                CurrentUser currentUser = MyUserMapper.ToCurrentUser(myuser);
 
                 RolePermission rolePermission = rolePermissionService.InitializePermissionSetting();
                 if (myuser.RoleView == null)

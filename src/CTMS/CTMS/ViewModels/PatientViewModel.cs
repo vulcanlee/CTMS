@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using CTMS.AdapterModels;
+﻿using CTMS.AdapterModels;
 using CTMS.Business.Helpers;
 using CTMS.Business.Services;
 using CTMS.Business.Services.ClinicalInformation;
@@ -18,7 +17,7 @@ public class PatientViewModel
 {
     #region Constructor
     public PatientViewModel(PatientService CurrentService,
-       BackendDBContext context, IMapper Mapper,
+       BackendDBContext context,
        TranscationResultHelper transcationResultHelper,
        RolePermissionService rolePermissionService,
        NavigationManager navigationManager,
@@ -26,7 +25,6 @@ public class PatientViewModel
     {
         this.CurrentService = CurrentService;
         this.context = context;
-        mapper = Mapper;
         TranscationResultHelper = transcationResultHelper;
         this.rolePermissionService = rolePermissionService;
         this.navigationManager = navigationManager;
@@ -74,7 +72,6 @@ public class PatientViewModel
     bool isNewRecordMode;
     private readonly PatientService CurrentService;
     private readonly BackendDBContext context;
-    private readonly IMapper mapper;
     private readonly RolePermissionService rolePermissionService;
     private readonly NavigationManager navigationManager;
     private readonly BloodExameService bloodExameService;
@@ -181,7 +178,7 @@ public class PatientViewModel
     public async Task OnRecordEditConfirm()
     {
         #region 進行 Form Validation 檢查驗證作業
-        if (LocalEditContext.Validate() == false)
+        if (await LocalEditContext.ValidateAsync() == false)
         {
             return;
         }

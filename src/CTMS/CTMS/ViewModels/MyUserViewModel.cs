@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using CTMS.AdapterModels;
+﻿using CTMS.AdapterModels;
 using CTMS.Business.Helpers;
 using CTMS.Business.Services;
 using CTMS.DataModel.Interfaces;
@@ -17,13 +16,12 @@ public class MyUserViewModel
 {
     #region Constructor
     public MyUserViewModel(MyUserService CurrentService,
-       BackendDBContext context, IMapper Mapper,
+       BackendDBContext context,
        TranscationResultHelper transcationResultHelper,
        RolePermissionService rolePermissionService)
     {
         this.CurrentService = CurrentService;
         this.context = context;
-        mapper = Mapper;
         TranscationResultHelper = transcationResultHelper;
         this.rolePermissionService = rolePermissionService;
 
@@ -69,7 +67,6 @@ public class MyUserViewModel
     bool isNewRecordMode;
     private readonly MyUserService CurrentService;
     private readonly BackendDBContext context;
-    private readonly IMapper mapper;
     private readonly RolePermissionService rolePermissionService;
     DataModel.Interfaces.IRazorPage thisView;
     IDataGrid dataGrid;
@@ -170,7 +167,7 @@ public class MyUserViewModel
     public async Task OnRecordEditConfirm()
     {
         #region 進行 Form Validation 檢查驗證作業
-        if (LocalEditContext.Validate() == false)
+        if (await LocalEditContext.ValidateAsync() == false)
         {
             return;
         }

@@ -28,6 +28,8 @@ using CTMS.EntityModel;
 
 using CTMS.EntityModel.Models;
 
+using CTMS.Filters;
+
 using CTMS.Helper;
 
 using CTMS.Middlewares;
@@ -43,6 +45,8 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 
 using Microsoft.Extensions.FileProviders;
+
+using Microsoft.OpenApi;
 
 using MudBlazor.Services;
 
@@ -372,16 +376,56 @@ namespace CTMS
 
             .GetSection(MagicObjectHelper.Agentsetting));
 
+                builder.Services.Configure<ExportApiSettings>(builder.Configuration
+
+                    .GetSection(MagicObjectHelper.ExportApiSettings));
+
                 #endregion
 
-                #region AutoMapper 使用的宣告
+                #region 資料匯出 API 的 Swagger 文件（僅開發環境或 Swagger:EnabledInProduction=true 時開放）
 
-                builder.Services.AddAutoMapper(c => c.AddProfile<AutoMapping>());
+                builder.Services.AddEndpointsApiExplorer();
+
+                builder.Services.AddSwaggerGen(options =>
+                {
+                    options.SwaggerDoc("v1", new OpenApiInfo
+                    {
+                        Title = "CTMS 資料匯出 API",
+                        Version = "v1",
+                        Description = "唯讀匯出 API，需在 HTTP Header X-Api-Key 帶入 appsettings.json ExportApi:Keys 中啟用的金鑰。"
+                    });
+                    options.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
+                    {
+                        Name = ApiKeyAuthorizeAttribute.HeaderName,
+                        Type = SecuritySchemeType.ApiKey,
+                        In = ParameterLocation.Header,
+                        Description = "請輸入 API Key。"
+                    });
+                    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                    {
+                        {
+                            new OpenApiSecuritySchemeReference("ApiKey", document),
+                            new List<string>()
+                        }
+                    });
+                });
 
                 #endregion
 
 
                 var app = builder.Build();
+
+                #region 檢查資料匯出 API 金鑰強度
+
+                ExportApiSettings exportApiSettings = app.Configuration
+                    .GetSection(MagicObjectHelper.ExportApiSettings).Get<ExportApiSettings>() ?? new();
+                foreach (ApiKeyEntry weakKey in exportApiSettings.Keys
+                    .Where(x => x.Enabled && !string.IsNullOrEmpty(x.Key) && x.Key.Length < 32))
+                {
+                    logger.Warn($"資料匯出 API 金鑰「{weakKey.Name}」長度不足 32 字元，建議改用更長的亂數金鑰");
+                }
+
+                #endregion
 
                 #region 資料庫的 Migration
 
@@ -739,6 +783,16 @@ namespace CTMS
                 });
 
                 app.UseAntiforgery();
+
+                if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:EnabledInProduction"))
+                {
+                    app.UseSwagger();
+
+                    app.UseSwaggerUI(options =>
+                    {
+                        options.SwaggerEndpoint("/swagger/v1/swagger.json", "CTMS 資料匯出 API v1");
+                    });
+                }
 
 
                 //app.UseAuthentication();

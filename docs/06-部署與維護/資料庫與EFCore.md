@@ -12,7 +12,8 @@
 
 ## 1. 資料庫概觀
 
-- ORM：Entity Framework Core 9.0.3。
+- ORM：Entity Framework Core 11.0.0。`dotnet ef` 為本機工具（`src/CTMS/CTMS/.config/dotnet-tools.json`，11.0.0），第一次使用先在 `src/CTMS/CTMS` 執行 `dotnet tool restore`。
+- ⚠️ 從 EF Core 9 起，模型與最後一個 migration 不一致時，啟動時的 `Database.Migrate()` 會直接丟例外、站台起不來。改完實體後先跑 `dotnet ef migrations has-pending-model-changes --project ../CTMS.EntityModel --startup-project .` 確認。
 - 資料庫：SQLite（`BackendDB.db`）為主，另支援 SQL Server LocalDB（`MSSQLLocalDB`）作為替代連線。
 - DbContext：`BackendDBContext`（位於 `CTMS.EntityModel` 專案）。
 - Entity 與 Migration 皆放在 `CTMS.EntityModel` 專案，啟動專案為 `CTMS`。

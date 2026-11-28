@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using CTMS.DataModel.Models;
 using CTMS.AdapterModels;
-using AutoMapper;
+using CTMS.Mappers;
 using CTMS.Business.Helpers;
 using CTMS.Business.Factories;
 using CTMS.Share.Helpers;
@@ -25,17 +25,15 @@ public class RoleViewService
     private readonly BackendDBContext context;
     private readonly RolePermissionService rolePermissionService;
 
-    public IMapper Mapper { get; }
     public ILogger<RoleViewService> Logger { get; }
     #endregion
 
     #region 建構式
-    public RoleViewService(BackendDBContext context, IMapper mapper,
+    public RoleViewService(BackendDBContext context,
         ILogger<RoleViewService> logger,
         RolePermissionService rolePermissionService)
     {
         this.context = context;
-        Mapper = mapper;
         Logger = logger;
         this.rolePermissionService = rolePermissionService;
     }
@@ -71,7 +69,7 @@ public class RoleViewService
 
         #region 在這裡進行取得資料與與額外屬性初始化
         List<RoleViewAdapterModel> adapterModelObjects =
-            Mapper.Map<List<RoleViewAdapterModel>>(DataSource);
+            RoleViewMapper.ToModels(DataSource);
 
         foreach (var adapterModelItem in adapterModelObjects)
         {
@@ -89,7 +87,7 @@ public class RoleViewService
         RoleView item = await context.RoleView
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == id);
-        RoleViewAdapterModel result = Mapper.Map<RoleViewAdapterModel>(item);
+        RoleViewAdapterModel result = RoleViewMapper.ToModel(item);
         await OhterDependencyData(result);
         return result;
     }
@@ -99,7 +97,7 @@ public class RoleViewService
         try
         {
             CleanTrackingHelper.Clean<RoleView>(context);
-            RoleView itemParameter = Mapper.Map<RoleView>(paraObject);
+            RoleView itemParameter = RoleViewMapper.ToEntity(paraObject);
 
             #region 對使用者權限做處理
             var permissions = paraObject.RolePermission;
@@ -124,7 +122,7 @@ public class RoleViewService
         try
         {
             CleanTrackingHelper.Clean<RoleView>(context);
-            RoleView itemData = Mapper.Map<RoleView>(paraObject);
+            RoleView itemData = RoleViewMapper.ToEntity(paraObject);
 
             #region 對使用者權限做處理
             var permissions = paraObject.RolePermission;
@@ -266,7 +264,7 @@ public class RoleViewService
         RoleView item = await context.RoleView
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Name == MagicObjectHelper.預設新建帳號角色);
-        RoleViewAdapterModel result = Mapper.Map<RoleViewAdapterModel>(item);
+        RoleViewAdapterModel result = RoleViewMapper.ToModel(item);
         await OhterDependencyData(result);
         return result;
     }

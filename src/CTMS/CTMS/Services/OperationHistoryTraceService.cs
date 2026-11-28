@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using CTMS.Mappers;
 using CTMS.AdapterModels;
 using CTMS.Business.Factories;
 using CTMS.Business.Helpers;
@@ -20,18 +20,16 @@ public class OperationHistoryTraceService
     private readonly BackendDBContext context;
     private readonly OperationHistoryTraceContentService operationHistoryTraceContentService;
 
-    public IMapper Mapper { get; }
     public IConfiguration Configuration { get; }
     public ILogger<OperationHistoryTraceService> Logger { get; }
     #endregion
 
     #region 建構式
-    public OperationHistoryTraceService(BackendDBContext context, IMapper mapper,
+    public OperationHistoryTraceService(BackendDBContext context,
         IConfiguration configuration, ILogger<OperationHistoryTraceService> logger,
         OperationHistoryTraceContentService operationHistoryTraceContentService)
     {
         this.context = context;
-        Mapper = mapper;
         Configuration = configuration;
         Logger = logger;
         this.operationHistoryTraceContentService = operationHistoryTraceContentService;
@@ -75,7 +73,7 @@ public class OperationHistoryTraceService
 
         #region 在這裡進行取得資料與與額外屬性初始化
         List<OperationHistoryTraceAdapterModel> adapterModelObjects =
-            Mapper.Map<List<OperationHistoryTraceAdapterModel>>(DataSource);
+            OperationHistoryTraceMapper.ToModels(DataSource);
 
         foreach (var adapterModelItem in adapterModelObjects)
         {
@@ -96,7 +94,7 @@ public class OperationHistoryTraceService
             .FirstOrDefaultAsync(x => x.Id == id);
         if (item != null)
         {
-            OperationHistoryTraceAdapterModel result = Mapper.Map<OperationHistoryTraceAdapterModel>(item);
+            OperationHistoryTraceAdapterModel result = OperationHistoryTraceMapper.ToModel(item);
             await OhterDependencyData(result);
             return result;
         }
@@ -115,7 +113,7 @@ public class OperationHistoryTraceService
             .ToListAsync();
         if (items.Count > 0)
         {
-            List<OperationHistoryTraceAdapterModel> results = Mapper.Map<List<OperationHistoryTraceAdapterModel>>(items);
+            List<OperationHistoryTraceAdapterModel> results = OperationHistoryTraceMapper.ToModels(items);
             foreach (var item in results)
             {
                 await OhterDependencyData(item);
@@ -132,7 +130,7 @@ public class OperationHistoryTraceService
     {
         try
         {
-            OperationHistoryTrace itemParameter = Mapper.Map<OperationHistoryTrace>(paraObject);
+            OperationHistoryTrace itemParameter = OperationHistoryTraceMapper.ToEntity(paraObject);
             itemParameter.CreateAt = DateTime.Now;
 
             CleanTrackingHelper.Clean<OperationHistoryTrace>(context);
@@ -157,7 +155,7 @@ public class OperationHistoryTraceService
     {
         try
         {
-            OperationHistoryTrace itemData = Mapper.Map<OperationHistoryTrace>(paraObject);
+            OperationHistoryTrace itemData = OperationHistoryTraceMapper.ToEntity(paraObject);
             return await UpdateAsync(itemData);
         }
         catch (Exception ex)
