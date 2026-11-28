@@ -107,6 +107,7 @@
 
 ## 8. 與其他模組的關聯
 
+- 外部系統取得 DICOM 原檔、PNG 與 AI 結果：資料匯出 API 的 `patients/{id}/files` 系列端點，見 [資料匯出API §5](../02-架構/資料匯出API.md#5-個案檔案dicom影像ai-結果)。原檔照出，**未去識別化**。
 - AI 推論輸入與 Phase1/2/3 處理：[overview](../05-AI推論/overview.md)、[flow-1-dicom-upload](../05-AI推論/flow-1-dicom-upload.md)。
 - 風險評估結果呈現：[AI風險評估與骨骼肌分析.md](AI風險評估與骨骼肌分析.md)。
 
