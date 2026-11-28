@@ -4,6 +4,8 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- .NET 10+：靜態 SSR／預先渲染時 NavigateTo 不再以拋出 NavigationException 的方式轉址（避免偵錯工具中斷） -->
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
   <ItemGroup>
     <Content Remove="Data\RandomListRuntime.json" />
