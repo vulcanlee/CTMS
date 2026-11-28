@@ -10,5 +10,6 @@
 | [2026-11-28 升級 .NET 11](2026-11-28-升級NET11.md) | net9.0 → net11.0 與套件弱點清除；NLog 6 會讓系統無法啟動，因此停在 5.5.0 |
 | [2026-11-28 以 Mapperly 取代 AutoMapper](2026-11-28-以Mapperly取代AutoMapper.md) | AutoMapper 14 有已知弱點；37 組對應實際只用到 11 組，逐一核對產生的程式碼確保行為一致 |
 | [2026-11-28 新增資料匯出 API](2026-11-28-新增資料匯出API.md) | 以 `X-Api-Key` 保護的唯讀 JSON 匯出 API；Swagger 的安全性參考傳 null 會被靜默序列化成空物件 |
+| [2026-11-28 停用 NavigationException 轉址](2026-11-28-停用NavigationException轉址.md) | 偵錯時登出會中斷在 NavigationException；這是 SSR 轉址機制，改用 .NET 10+ 開關避免拋出 |
 
 > ⚠️ 新增一份 changelog 要**同時**更新兩處索引：本檔與 [docs/README.md](../README.md)。只漏一處不會有任何錯誤訊息——這是最容易發生的漂移，`scripts/Test-Docs.ps1` 的索引完整性檢查就是為了擋它。
