@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2E 測試報告：.NET 11 升級（1.1.240）</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --fg:#1f2328; --muted:#636c76; --line:#d8dee4; --ok:#1a7f37; --okbg:#dafbe1; --ng:#cf222e; --ngbg:#ffebe9; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --muted:#8d96a0; --line:#30363d; --ok:#3fb950; --okbg:#12261e; --ng:#f85149; --ngbg:#2d1214; --accent:#4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:36px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .meta { color:var(--muted); margin:0 0 24px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .v { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .kpi .l { color:var(--muted); font-size:13px; }
+  .kpi.good .v { color:var(--ok); }
+  .kpi.bad .v { color:var(--ng); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; color:var(--muted); font-weight:600; background:color-mix(in srgb, var(--card) 85%, var(--line)); }
+  tr:last-child td { border-bottom:none; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sub { color:var(--muted); font-size:12.5px; }
+  code { font-family:Consolas,"Cascadia Mono",monospace; font-size:13px; }
+  .badge { display:inline-block; padding:1px 10px; border-radius:999px; font-size:13px; font-weight:600; white-space:nowrap; }
+  .badge.ok { color:var(--ok); background:var(--okbg); }
+  .badge.ng { color:var(--ng); background:var(--ngbg); }
+  .badge.skip { color:var(--muted); background:color-mix(in srgb, var(--card) 70%, var(--line)); }
+  ul { padding-left:20px; }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:10px 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>E2E 測試報告：.NET 11 升級</h1>
+  <p class="meta">執行日期：2026/11/28 ｜ 系統版本：1.1.240 ｜ 分支：<code>feature/net11-upgrade</code>（commit <code>7d64602</code>）<br>環境：.NET 11.0.0 ｜ Node.js 26.13.1 ｜ Playwright 1.61.1 ｜ Windows 11</p>
+
+  <div class="kpis">
+    <div class="kpi good"><div class="v">15 / 15</div><div class="l">通過</div></div>
+    <div class="kpi good"><div class="v">0</div><div class="l">失敗</div></div>
+    <div class="kpi"><div class="v">5.7 分</div><div class="l">總執行時間</div></div>
+    <div class="kpi"><div class="v">Chromium</div><div class="l">headless</div></div>
+  </div>
+
+  <h2>測試範圍</h2>
+  <p>本次執行是為了驗證以下三項變更後系統仍能正常運作：</p>
+  <ul>
+    <li>① 全部專案由 .NET 9 升級到 .NET 11，並升級相關套件（1.1.238）</li>
+    <li>② 以 Riok.Mapperly 取代 AutoMapper（1.1.239）</li>
+    <li>③ 新增以 API Key 保護的資料匯出 API（1.1.240）</li>
+  </ul>
+
+  <h2>逐項結果</h2>
+  <table>
+    <thead><tr><th class="n">#</th><th>結果</th><th>測試檔</th><th>測試項目</th><th class="n">耗時</th></tr></thead>
+    <tbody>
+<tr><td class="n">1</td><td><span class="badge ok">通過</span></td><td><code>tests/auth.setup.ts:12</code><div class="sub">setup</div></td><td>登入並儲存登入狀態</td><td class="n">19.8s</td></tr>
+<tr><td class="n">2</td><td><span class="badge ok">通過</span></td><td><code>tests/create-patient.spec.ts:24</code><div class="sub">chromium</div></td><td><div class="sub">建立測試病患驗證 SubjectNo 產號</div>建立「高雄榮民總醫院」→ 病人編號前綴 KSVGH</td><td class="n">8.6s</td></tr>
+<tr><td class="n">3</td><td><span class="badge ok">通過</span></td><td><code>tests/create-patient.spec.ts:24</code><div class="sub">chromium</div></td><td><div class="sub">建立測試病患驗證 SubjectNo 產號</div>建立「嘉義長庚紀念醫院」→ 病人編號前綴 CYCGMH</td><td class="n">8.2s</td></tr>
+<tr><td class="n">4</td><td><span class="badge ok">通過</span></td><td><code>tests/create-patient.spec.ts:24</code><div class="sub">chromium</div></td><td><div class="sub">建立測試病患驗證 SubjectNo 產號</div>建立「柳營奇美醫院」→ 病人編號前綴 CHIMEIH</td><td class="n">8.2s</td></tr>
+<tr><td class="n">5</td><td><span class="badge ok">通過</span></td><td><code>tests/dashboard.spec.ts:12</code><div class="sub">chromium</div></td><td><div class="sub">儀表板 /Dashboard 顯示三家新醫院</div>合作醫院數為 5 且醫院清單含高榮、嘉長</td><td class="n">3.3s</td></tr>
+<tr><td class="n">6</td><td><span class="badge ok">通過</span></td><td><code>tests/enrollment-dropdown.spec.ts:18</code><div class="sub">chromium</div></td><td>收案表單院別下拉列出 6 家（含三家新醫院）</td><td class="n">5.0s</td></tr>
+<tr><td class="n">7</td><td><span class="badge ok">通過</span></td><td><code>tests/enrollment-progress.spec.ts:12</code><div class="sub">chromium</div></td><td><div class="sub">收案進度 /EnrollmentProgress（registry 化，5 家）</div>表頭為成大/奇美/郭綜合/高榮/嘉長五家</td><td class="n">1.5s</td></tr>
+<tr><td class="n">8</td><td><span class="badge ok">通過</span></td><td><code>tests/enrollment-progress.spec.ts:23</code><div class="sub">chromium</div></td><td><div class="sub">收案進度 /EnrollmentProgress（registry 化，5 家）</div>柳營奇美不單獨成欄（併入奇美）</td><td class="n">1.4s</td></tr>
+<tr><td class="n">9</td><td><span class="badge ok">通過</span></td><td><code>tests/random-workflow.spec.ts:143</code><div class="sub">chromium</div></td><td><div class="sub">隨機表運作規範（8 案）</div>建案遞增→未上表→填癌別+分期→出現在對應頁籤；柳營/奇美共存</td><td class="n">3.9m</td></tr>
+<tr><td class="n">10</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:21</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 出現高榮、嘉長分頁</div>高榮、嘉長各 4 個分頁皆存在（共 8 個）</td><td class="n">1.5s</td></tr>
+<tr><td class="n">11</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:30</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 出現高榮、嘉長分頁</div>點入高榮分頁可正常渲染（無 Blazor 錯誤）</td><td class="n">4.5s</td></tr>
+<tr><td class="n">12</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:57</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 新醫院分頁「有內容」（防空表假陽性）</div>分頁「高榮 EC Early」載入 80 列隨機分派資料</td><td class="n">4.6s</td></tr>
+<tr><td class="n">13</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:57</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 新醫院分頁「有內容」（防空表假陽性）</div>分頁「高榮 EC Advance」載入 320 列隨機分派資料</td><td class="n">4.6s</td></tr>
+<tr><td class="n">14</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:57</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 新醫院分頁「有內容」（防空表假陽性）</div>分頁「嘉長 EC Early」載入 80 列隨機分派資料</td><td class="n">4.5s</td></tr>
+<tr><td class="n">15</td><td><span class="badge ok">通過</span></td><td><code>tests/random.spec.ts:57</code><div class="sub">chromium</div></td><td><div class="sub">隨機表 /Random 新醫院分頁「有內容」（防空表假陽性）</div>分頁「嘉長 EC Advance」載入 320 列隨機分派資料</td><td class="n">4.6s</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Playwright 摘要：15 passed (5.7m)</p>
+
+  <h2>E2E 以外的驗證</h2>
+  <table>
+    <thead><tr><th>項目</th><th>方式</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td>方案建置</td><td><code>dotnet build src/CTMS/CTMS.sln</code></td><td><span class="badge ok">通過</span> 0 錯誤</td></tr>
+      <tr><td>EF Core 11 遷移一致性</td><td><code>dotnet ef migrations has-pending-model-changes</code></td><td><span class="badge ok">通過</span> 無差異</td></tr>
+      <tr><td>啟動與資料庫初始化</td><td>以 http profile 實際啟動；首頁、登入頁、MudBlazor／AntDesign／Syncfusion 靜態資源</td><td><span class="badge ok">通過</span> 皆回 200</td></tr>
+      <tr><td>Mapperly 對應行為</td><td>輸出產生的程式碼，逐行與 AutoMapper 行為比對</td><td><span class="badge ok">通過</span> 一致</td></tr>
+      <tr><td>匯出 API：驗證</td><td>curl：未帶 Key、錯誤 Key、停用 Key、Key 放網址參數</td><td><span class="badge ok">通過</span> 皆回 401</td></tr>
+      <tr><td>匯出 API：資料</td><td>curl：分頁、四種篩選組合、JsonData 合法／空白／不合法、Id 與 Code 查詢、執行期檔案</td><td><span class="badge ok">通過</span> 結果與狀態碼皆正確</td></tr>
+      <tr><td>匯出 API：紀錄檔</td><td>搜尋紀錄檔中的金鑰值</td><td><span class="badge ok">通過</span> 0 筆</td></tr>
+      <tr><td>Production 環境</td><td>Swagger 是否關閉；<code>Keys</code> 為空陣列時是否拒絕呼叫</td><td><span class="badge ok">通過</span> 404／401</td></tr>
+    </tbody>
+  </table>
+
+  <h2>未涵蓋的項目</h2>
+  <table>
+    <thead><tr><th>項目</th><th>原因</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>WCF（LIS／PIP）醫院系統串接</td><td>需連到醫院內部系統，依需求方指示本次不測</td><td><span class="badge skip">未測</span></td></tr>
+      <tr><td>DICOM 上傳與 AIAgent 推論</td><td>同上</td><td><span class="badge skip">未測</span></td></tr>
+      <tr><td>Syncfusion 匯出 PDF（是否出現浮水印）</td><td>E2E 未涵蓋，需人工確認</td><td><span class="badge skip">待人工確認</span></td></tr>
+      <tr><td>帳號／角色管理的新增與編輯</td><td>E2E 未涵蓋；這些畫面使用了改寫過的 Mapper 與 <code>ValidateAsync</code></td><td><span class="badge skip">待人工確認</span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">執行方式：<code>pwsh scripts/Run-E2E.ps1 -Headed:$false -ShowReport:$false</code>。腳本先備份 <code>BackendDB.db</code> 與 <code>Data\*.json</code>，測試結束後還原，不會留下測試資料。含截圖與錄影的完整互動式報告在 <code>tests/e2e/playwright-report/index.html</code>（不進版控）。</p>
+</main>
+</body>
+</html>
