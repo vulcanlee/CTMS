@@ -45,4 +45,4 @@ Microsoft.AspNetCore.Components.NavigationException
 
 ## 五、附帶發現：Run-E2E.ps1 不會清除新產生的執行期檔
 
-`Run-E2E.ps1` 只會還原**測試前就存在**的檔案。如果測試前 `Data\SubjectNoGenerator.json`、`Data\RandomListRuntime.json` 不存在，測試產生的這兩個檔案就會留在原地：受試者編號計數器會停在測試推進後的數字，與（已還原的）資料庫不一致。這次已手動清除，腳本本身尚未修改。
+`Run-E2E.ps1` 只會還原**測試前就存在**的檔案。如果測試前 `Data\SubjectNoGenerator.json`、`Data\RandomListRuntime.json` 不存在，測試產生的這兩個檔案就會留在原地：受試者編號計數器會停在測試推進後的數字，與（已還原的）資料庫不一致。這次已手動清除；腳本已於 1.1.243 修正，見 [2026-11-28 修正 Run-E2E 還原邏輯](2026-11-28-修正Run-E2E還原邏輯.md)。

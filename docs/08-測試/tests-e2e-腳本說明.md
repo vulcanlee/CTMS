@@ -109,7 +109,10 @@ Playwright 全域設定，重點：
 1. **備份** `BackendDB.db`、`Data\SubjectNoGenerator.json`、`Data\RandomListRuntime.json`（含 SQLite 的 `-wal`/`-shm` 側車檔）。
 2. **建置並啟動** App（`dotnet build` 後 `dotnet run --no-build`），輪詢直到就緒。
 3. 執行 `npx playwright test`（`-Headed` 時加 `--headed`；`-Spec` 時只跑符合關鍵字的測試檔，且報告改寫入 `playwright-report-spec/`）。
-4. **先關閉 App**（釋放 SQLite 檔鎖）**再還原**資料（`finally` 確保無論成敗都執行）。
+4. **先關閉 App**（釋放 SQLite 檔鎖）**再還原**資料（`finally` 確保無論成敗都執行）：
+   - 測試前就存在的檔案 → 從備份還原。
+   - 測試前**不存在**、由測試新產生的檔案 → **刪除**（輸出 `removed … (created during the test run)`）。否則下次啟動 App 時，受試者編號會接續測試推進過的計數器。
+   - 🔴 **備份沒有完整完成時（例如檔案被鎖住），一律略過還原**並顯示警告。還原會先刪除現有檔案再複製備份，備份不完整時執行還原會刪掉沒有備份的資料。
 5. 開啟 HTML 報告。
 
 參數：
@@ -134,7 +137,7 @@ pwsh scripts\Run-E2E.ps1 -Spec random-workflow  # 只跑 random-workflow；報�
   用 `-Spec` 篩選跑時另存於 `tests/e2e/playwright-report-spec/index.html`，不覆蓋正式那份。
 - **前後截圖檔**：`tests/e2e/screenshots/`。
 - **驗收報告**：`docs/08-測試/驗收報告-新增三家醫院.html`。
-- **資料保護**：測試會寫入共用資料庫，預設跑完自動還原（含刪除 SQLite WAL/SHM，避免「database disk image is malformed」）。
+- **資料保護**：測試會寫入共用資料庫，預設跑完自動還原（含刪除 SQLite WAL/SHM，避免「database disk image is malformed」），並刪除測試期間新產生的執行期檔案。
   若要保留測試結果進資料庫，改用 `-KeepData`。
 
 相關文件：`docs/08-測試/E2E-Playwright-自動測試製作全紀錄.md`（完整製作過程與踩雷紀錄）。
