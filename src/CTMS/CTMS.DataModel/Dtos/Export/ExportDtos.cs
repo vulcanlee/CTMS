@@ -23,6 +23,25 @@ public record ExportPatientDto(
     JsonElement? JsonData);
 
 /// <summary>
+/// 個案的檔案清單（DICOM、轉出圖片、目前版本的 AI 結果）
+/// </summary>
+public record ExportPatientFilesDto(
+    int PatientId,
+    string? SubjectNo,
+    string? KeyName,
+    IReadOnlyList<ExportFileDto> Files);
+
+/// <summary>
+/// 單一檔案資訊；Path 相對於 UploadFiles，以 / 分隔，Category 為 dicom、image 或 ai-result
+/// </summary>
+public record ExportFileDto(
+    string Path,
+    string Category,
+    long Size,
+    string Sha256,
+    DateTime LastModifiedUtc);
+
+/// <summary>
 /// 匯出的專案資料
 /// </summary>
 public record ExportProjectDto(int Id, string Name);
