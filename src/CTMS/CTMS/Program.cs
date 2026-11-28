@@ -90,7 +90,9 @@ namespace CTMS
                 builder.Host.UseNLog();
 
 
-                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("MzY3OTY0NkAzMjM4MmUzMDJlMzBNOEJGNGtlYWtnWFdNanVRTXpTa3JEVWJGVTBlVmZYdW5QbGNSQ21FbzZVPQ==");
+                // Syncfusion 授權金鑰綁定主版本（目前套件為 28.x），升級主版本時要同步更換 appsettings.json 的金鑰
+                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(
+                    builder.Configuration[$"{MagicObjectHelper.CTMSSettings}:SyncfusionLicenseKey"]);
 
                 builder.Services.AddAntDesign();
 
